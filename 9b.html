@@ -1,0 +1,50 @@
+<html>
+<head>
+<script>
+function validate()
+{
+var name=f.uname.value;
+var n=name.charCodeAt(0);
+var phone=f.mobile.value;
+//alert(typeof(phone));
+if(name.length<6)
+{
+	alert("user name should have minimum 6 characters");
+	//document.getElementById('para').style.color="red";
+	//document.getElementById('para').innerText="user name should have minimum 6 characters";
+	return false;
+
+}
+if(!((n >= 65 && n < 91) || (n >= 97 && n < 123)))
+{
+	alert("First letter should be a Character in user name");
+	//document.getElementById('para').style.color="red";
+
+	//document.getElementById('para').innerText="First Letter of User name should be a character";
+
+	return false;
+}
+if(phone.length<10)
+{
+	alert("mobile number should have 10 digits");
+	//document.getElementById('para1').style.color="red";
+	//document.getElementById('para1').innerText="Mobile should have only 10 numbers";
+	return false;
+}	
+
+
+return true;
+}
+</script>
+</head>
+<body>
+<form name="f" onsubmit="return validate()" action="https://www.yahoo.com">
+Enter user name:<input type="text" name="uname" required><br>
+<p id="para">
+Enter Mobile Number:<input type="number" name="mobile" required><br>
+<p id="para1">
+Enter email:<input type="email" name="mail" required><br>
+<input type="submit" value="submit"><input type="reset" value="cancel">
+</form>
+</body>
+</html>

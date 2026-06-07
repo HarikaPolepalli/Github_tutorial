@@ -1,0 +1,70 @@
+<html>
+	<head>
+		<script>
+			function fact(){
+				var n=f.num.value;
+				let f1=1,i=1;
+				while(i<=n){
+					f1=f1*i;
+					i++;
+				}
+				alert(f1);
+			}
+			function fib(){
+				var n=f.num.value;
+				var a=0,b=1,c;
+				document.write("0 1");
+				for(i=0;i<n;i++){
+					c=a+b;
+					a=b;
+					b=c;
+					document.write('&nbsp;${c}');
+				}
+			}
+			function prime(){
+				var n=f.num.value;
+				var s="";
+				for(var i=2;i<n;i++){
+					flag=0;
+				
+					for(j=2;j<=i/2;j++){
+						if(i%j==0){
+						flag=1;
+						break;
+					} }
+					if(flag==0||i==2){
+						s=s+i+" ";
+					}
+					document.write(s);
+				        }}
+
+			
+			function palindrome(){
+				var n=f.num.value;
+				var sum=0,rem=0,rev=0,temp=n;
+				while(n!=0){
+
+				
+				rem=n%10;
+				rev=(rev*10)+rem;
+				n=parseInt(n/10);
+				}
+				if(rev==temp){
+					document.write(temp+"is paindrome");
+				}
+				else{
+					document.write(temp+"is not a palindrome");
+				}
+			}
+		</script>
+	</head>
+	<body>
+		<form name="f">;
+			enter number<input type="number" num="value">
+			<button onclick="fact()">factorial</button>
+			<button onclick="fib()">fibnocci</button>
+			<button onclick="prime()">prime numbers</button>
+			<button onclick="palindrome()">palindrome</button>
+		</form>
+	</body>
+</html>+

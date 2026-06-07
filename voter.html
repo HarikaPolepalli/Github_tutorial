@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voter Eligibility</title>
+</head>
+<body>
+
+<h2>Voter Information</h2>
+
+<script>
+    // Taking input using prompt dialog box
+    let name=prompt("enter your name:");
+    let age=parseInt(prompt("enter your age:"));
+    let status;
+    if(age>=18)
+    status="eligible to vote";
+else
+status="not eligible to vote";
+
+    // Displaying output in table format
+    document.write("<table border='2' cellpadding='10' cellspacing='5'>");
+    document.write("<caption><b>Voter Details</b></caption>");
+
+    document.write("<tr>");
+    document.write("<th>Name</th>");
+    document.write("<th>Age</th>");
+    document.write("<th>Status</th>");
+    document.write("</tr>");
+
+    document.write("<tr>");
+    document.write("<td>" + name + "</td>");
+    document.write("<td>" + age + "</td>");
+    document.write("<td>" + status + "</td>");
+    document.write("</tr>");
+
+    document.write("</table>");
+</script>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Functions Program</title>
+</head>
+<body>
+
+<h2>Factorial, Fibonacci, Prime Numbers, Palindrome</h2>
+
+<script>
+    // Function to find factorial
+    function factorial(n) {
+        let fact = 1;
+        for (let i = 1; i <= n; i++) {
+            fact = fact * i;
+        }
+        return fact;
+    }
+
+    // Function to print Fibonacci series up to n
+    function fibonacci(n) {
+        let a = 0, b = 1, next;
+        let result = "";
+
+        while (a <= n) {
+            result += a + " ";
+            next = a + b;
+            a = b;
+            b = next;
+        }
+        return result;
+    }
+
+    // Function to check prime
+    function isPrime(num) {
+        if (num <= 1) return false;
+
+        for (let i = 2; i < num; i++) {
+            if (num % i == 0)
+                return false;
+        }
+        return true;
+    }
+
+    // Function to print prime numbers up to n
+    function primeNumbers(n) {
+        let result = "";
+        for (let i = 2; i <= n; i++) {
+            if (isPrime(i)) {
+                result += i + " ";
+            }
+        }
+        return result;
+    }
+
+    // Function to check palindrome
+    function isPalindrome(n) {
+        let original = n;
+        let rev = 0;
+
+        while (n > 0) {
+            let digit = n % 10;
+            rev = rev * 10 + digit;
+            n = Math.floor(n / 10);
+        }
+
+        if (rev == original)
+            return true;
+        else
+            return false;
+    }
+
+    // Main Program
+    let num = parseInt(prompt("Enter a number:"));
+
+    document.write("<h3>Number Entered: " + num + "</h3>");
+
+    document.write("<b>Factorial:</b> " + factorial(num) + "<br><br>");
+
+    document.write("<b>Fibonacci Series up to " + num + ":</b> " + fibonacci(num) + "<br><br>");
+
+    document.write("<b>Prime Numbers up to " + num + ":</b> " + primeNumbers(num) + "<br><br>");
+
+    if (isPalindrome(num))
+        document.write("<b>Palindrome:</b> Yes, it is a Palindrome");
+    else
+        document.write("<b>Palindrome:</b> No, it is not a Palindrome");
+
+</script>
+
+</body>
+</html>
